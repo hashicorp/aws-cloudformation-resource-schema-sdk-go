@@ -11,6 +11,8 @@ import (
 )
 
 func TestPropertyJsonPointerEqualsPath(t *testing.T) {
+	t.Parallel()
+
 	testCases := []struct {
 		TestDescription     string
 		PropertyJsonPointer cfschema.PropertyJsonPointer
@@ -87,6 +89,8 @@ func TestPropertyJsonPointerEqualsPath(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.TestDescription, func(t *testing.T) {
+			t.Parallel()
+
 			if actual, expected := testCase.PropertyJsonPointer.EqualsPath(testCase.Path), testCase.Expected; actual != expected {
 				t.Fatalf("expected (%t), got: %t", expected, actual)
 			}
@@ -95,6 +99,8 @@ func TestPropertyJsonPointerEqualsPath(t *testing.T) {
 }
 
 func TestPropertyJsonPointerEqualsStringPath(t *testing.T) {
+	t.Parallel()
+
 	testCases := []struct {
 		TestDescription     string
 		PropertyJsonPointer cfschema.PropertyJsonPointer
@@ -171,6 +177,8 @@ func TestPropertyJsonPointerEqualsStringPath(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.TestDescription, func(t *testing.T) {
+			t.Parallel()
+
 			if actual, expected := testCase.PropertyJsonPointer.EqualsStringPath(testCase.Path), testCase.Expected; actual != expected {
 				t.Fatalf("expected (%t), got: %t", expected, actual)
 			}
@@ -179,6 +187,8 @@ func TestPropertyJsonPointerEqualsStringPath(t *testing.T) {
 }
 
 func TestPropertyJsonPointerPath(t *testing.T) {
+	t.Parallel()
+
 	testCases := []struct {
 		TestDescription     string
 		PropertyJsonPointer cfschema.PropertyJsonPointer
@@ -203,6 +213,8 @@ func TestPropertyJsonPointerPath(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.TestDescription, func(t *testing.T) {
+			t.Parallel()
+
 			if actual, expected := testCase.PropertyJsonPointer.Path(), testCase.Expected; !reflect.DeepEqual(actual, expected) {
 				t.Fatalf("expected (%#v), got: %#v", expected, actual)
 			}

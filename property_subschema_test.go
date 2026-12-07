@@ -9,6 +9,7 @@ import (
 	cfschema "github.com/hashicorp/aws-cloudformation-resource-schema-sdk-go"
 )
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestPropertySubschema_Resource(t *testing.T) {
 	testCases := []struct {
 		TestDescription    string
@@ -55,6 +56,7 @@ func TestPropertySubschema_Resource(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestPropertySubschema_Property(t *testing.T) {
 	testCases := []struct {
 		TestDescription    string

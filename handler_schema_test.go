@@ -7,6 +7,7 @@ import (
 	"testing"
 )
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestHandlerSchema(t *testing.T) {
 	testCases := []struct {
 		TestDescription       string

@@ -11,6 +11,7 @@ import (
 	cfschema "github.com/hashicorp/aws-cloudformation-resource-schema-sdk-go"
 )
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestMetaJsonSchemaValidateResourceDocument(t *testing.T) {
 	testCases := []struct {
 		TestDescription    string
@@ -59,6 +60,7 @@ func TestMetaJsonSchemaValidateResourceDocument(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestMetaJsonSchemaValidateResourceJsonSchema(t *testing.T) {
 	testCases := []struct {
 		TestDescription    string
@@ -106,6 +108,7 @@ func TestMetaJsonSchemaValidateResourceJsonSchema(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestMetaJsonSchemaValidateResourcePath(t *testing.T) {
 	testCases := []struct {
 		TestDescription    string
@@ -147,6 +150,7 @@ func TestMetaJsonSchemaValidateResourcePath(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestNewMetaJsonSchemaDocument(t *testing.T) {
 	testCases := []struct {
 		TestDescription string
@@ -193,6 +197,7 @@ func TestNewMetaJsonSchemaDocument(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestNewMetaJsonSchemaPath(t *testing.T) {
 	testCases := []struct {
 		TestDescription string

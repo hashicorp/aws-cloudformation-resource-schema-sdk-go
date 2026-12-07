@@ -11,6 +11,8 @@ import (
 )
 
 func TestProperty_IsRequired(t *testing.T) {
+	t.Parallel()
+
 	testCases := []struct {
 		TestDescription string
 		Property        *cfschema.Property
@@ -41,6 +43,8 @@ func TestProperty_IsRequired(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.TestDescription, func(t *testing.T) {
+			t.Parallel()
+
 			if actual, expected := testCase.Property.IsRequired(testCase.Name), testCase.Expected; actual != expected {
 				t.Fatalf("expected (%t), got: %t", expected, actual)
 			}

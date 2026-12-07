@@ -11,6 +11,8 @@ import (
 )
 
 func TestSanitize(t *testing.T) {
+	t.Parallel()
+
 	testCases := []struct {
 		TestDescription   string
 		InputDocument     string
@@ -223,6 +225,8 @@ func TestSanitize(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.TestDescription, func(t *testing.T) {
+			t.Parallel()
+
 			got, err := cfschema.Sanitize(testCase.InputDocument)
 
 			if err != nil {

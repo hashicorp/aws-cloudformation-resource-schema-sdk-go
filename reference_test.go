@@ -10,6 +10,8 @@ import (
 )
 
 func TestReferenceField(t *testing.T) {
+	t.Parallel()
+
 	testCases := []struct {
 		TestDescription string
 		Reference       cfschema.Reference
@@ -60,6 +62,8 @@ func TestReferenceField(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.TestDescription, func(t *testing.T) {
+			t.Parallel()
+
 			actual, err := testCase.Reference.Field()
 
 			if err != nil && !testCase.ExpectError {
@@ -78,6 +82,8 @@ func TestReferenceField(t *testing.T) {
 }
 
 func TestReferenceType(t *testing.T) {
+	t.Parallel()
+
 	testCases := []struct {
 		TestDescription string
 		Reference       cfschema.Reference
@@ -118,6 +124,8 @@ func TestReferenceType(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.TestDescription, func(t *testing.T) {
+			t.Parallel()
+
 			actual, err := testCase.Reference.Type()
 
 			if err != nil && !testCase.ExpectError {
