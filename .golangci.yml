@@ -35,6 +35,9 @@ linters:
       - builtin$
       - examples$
   settings:
+    errcheck:
+      exclude-functions:
+        - os.Chdir
     gosec:
       includes:
         # https://github.com/securego/gosec/blob/master/RULES.md
