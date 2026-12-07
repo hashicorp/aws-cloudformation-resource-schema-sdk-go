@@ -1,3 +1,7 @@
+## v0.25.0 (Unreleased)
+
+This Go module has been updated to Go 1.26 per the [Go support policy](https://golang.org/doc/devel/release.html#policy). Any consumers building on earlier Go versions may experience errors.
+
 ## v0.24.0 (July 30, 2026)
 
 Resolve refs during resource expansion when the referenced definition is included in `allOf` properties.

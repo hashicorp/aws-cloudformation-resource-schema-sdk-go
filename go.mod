@@ -1,6 +1,6 @@
 module github.com/hashicorp/aws-cloudformation-resource-schema-sdk-go
 
-go 1.24.11
+go 1.26.0
 
 require github.com/xeipuuv/gojsonschema v1.2.0
 
