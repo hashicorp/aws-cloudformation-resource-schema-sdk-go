@@ -11,6 +11,7 @@ import (
 	cfschema "github.com/hashicorp/aws-cloudformation-resource-schema-sdk-go"
 )
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestResourceJsonSchemaResource(t *testing.T) {
 	testCases := []struct {
 		TestDescription     string
@@ -28,8 +29,6 @@ func TestResourceJsonSchemaResource(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			metaSchema, err := cfschema.NewMetaJsonSchemaPath(filepath.Join("testdata", testCase.MetaSchemaPath))
 
@@ -70,6 +69,7 @@ func TestResourceJsonSchemaResource(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestResourceJsonSchemaValidateConfigurationDocument(t *testing.T) {
 	testCases := []struct {
 		TestDescription    string
@@ -94,8 +94,6 @@ func TestResourceJsonSchemaValidateConfigurationDocument(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			metaSchema, err := cfschema.NewMetaJsonSchemaPath(filepath.Join("testdata", testCase.MetaSchemaPath))
 
@@ -135,6 +133,7 @@ func TestResourceJsonSchemaValidateConfigurationDocument(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestResourceJsonSchemaValidateConfigurationPath(t *testing.T) {
 	testCases := []struct {
 		TestDescription    string
@@ -159,8 +158,6 @@ func TestResourceJsonSchemaValidateConfigurationPath(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			metaSchema, err := cfschema.NewMetaJsonSchemaPath(filepath.Join("testdata", testCase.MetaSchemaPath))
 
@@ -193,6 +190,7 @@ func TestResourceJsonSchemaValidateConfigurationPath(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestNewResourceJsonSchemaDocument(t *testing.T) {
 	testCases := []struct {
 		TestDescription string
@@ -211,8 +209,6 @@ func TestNewResourceJsonSchemaDocument(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			file, err := os.ReadFile(filepath.Join("testdata", testCase.Path))
 
@@ -237,6 +233,7 @@ func TestNewResourceJsonSchemaDocument(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestNewResourceJsonSchemaPath(t *testing.T) {
 	testCases := []struct {
 		TestDescription string
@@ -255,8 +252,6 @@ func TestNewResourceJsonSchemaPath(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			metaSchema, err := cfschema.NewResourceJsonSchemaPath(filepath.Join("testdata", testCase.Path))
 
