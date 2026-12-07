@@ -1,0 +1,61 @@
+{
+  "typeName": "Initech::Reference::Chain",
+  "description": "Definitions that are only references to other definitions.",
+  "definitions": {
+    "Processor": {
+      "type": "object",
+      "properties": {
+        "Columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Column"
+          }
+        },
+        "Pattern": {
+          "description": "The pattern.",
+          "$ref": "#/definitions/PatternAlias"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Column": {
+      "$ref": "#/definitions/ColumnAlias"
+    },
+    "ColumnAlias": {
+      "description": "A column name.",
+      "$ref": "#/definitions/NonEmptyString"
+    },
+    "PatternAlias": {
+      "$ref": "#/definitions/NonEmptyString"
+    },
+    "NonEmptyString": {
+      "description": "A non-empty string.",
+      "type": "string",
+      "minLength": 1
+    },
+    "Loop": {
+      "$ref": "#/definitions/Loop"
+    },
+    "LoopA": {
+      "$ref": "#/definitions/LoopB"
+    },
+    "LoopB": {
+      "$ref": "#/definitions/LoopA"
+    }
+  },
+  "properties": {
+    "Name": {
+      "type": "string"
+    },
+    "Processors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Processor"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "primaryIdentifier": [
+    "/properties/Name"
+  ]
+}

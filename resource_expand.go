@@ -174,13 +174,32 @@ func (r *Resource) ResolveProperties(properties map[string]*Property) error {
 }
 
 // ResolveProperty resolves any Reference (JSON Pointer) in a Property.
+// A Reference to a Definition that is itself only a Reference is followed to the end of the chain, for example:
+//
+//	"Columns": {"type": "array", "items": {"$ref": "#/definitions/Column"}}
+//	"Column": {"$ref": "#/definitions/NonEmptyString"}
+//
+// A Reference cycle (a Definition that references itself, directly or indirectly) is left unresolved.
 // Returns whether a Reference was resolved.
 func (r *Resource) ResolveProperty(property *Property) (bool, error) {
-	if property != nil && property.Ref != nil {
+	if property == nil || property.Ref == nil {
+		return false, nil
+	}
+
+	seen := make(map[Reference]struct{})
+
+	for property.Ref != nil {
+		ref := *property.Ref
+
+		if _, ok := seen[ref]; ok {
+			break
+		}
+
+		seen[ref] = struct{}{}
+
 		defaultValue := property.Default
 		description := property.Description
-		ref := property.Ref
-		resolution, err := r.ResolveReference(*ref)
+		resolution, err := r.ResolveReference(ref)
 
 		if err != nil {
 			return false, err
@@ -209,11 +228,9 @@ func (r *Resource) ResolveProperty(property *Property) (bool, error) {
 		if description != nil && *description != "" {
 			property.Description = description
 		}
-
-		return true, nil
 	}
 
-	return false, nil
+	return true, nil
 }
 
 // UnwrapOneOfProperties unwraps a set of properties nested in a oneOf element.

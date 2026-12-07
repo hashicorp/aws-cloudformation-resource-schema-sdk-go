@@ -352,3 +352,127 @@ func TestResourceExpand_SecondLevelNestedDefinition(t *testing.T) {
 		})
 	}
 }
+
+// Definitions that are only a reference to another definition must be followed
+// to the end of the chain, whatever order Expand visits the Definitions map in.
+func TestResourceExpand_ReferenceChain(t *testing.T) {
+	testCases := []struct {
+		TestDescription         string
+		ResourceSchemaPath      string
+		PropertyPath            []string
+		ExpectedPropertyType    cfschema.Type
+		ExpectedItemsType       cfschema.Type
+		ExpectedItemDescription string
+	}{
+		{
+			TestDescription:      "array items alias",
+			ResourceSchemaPath:   "AWS_Logs_Transformer.json",
+			PropertyPath:         []string{"TransformerConfig", "Csv", "Columns"},
+			ExpectedPropertyType: cfschema.PropertyTypeArray,
+			ExpectedItemsType:    cfschema.PropertyTypeString,
+		},
+		{
+			TestDescription:      "array items alias in required object",
+			ResourceSchemaPath:   "AWS_Logs_Transformer.json",
+			PropertyPath:         []string{"TransformerConfig", "DateTimeConverter", "MatchPatterns"},
+			ExpectedPropertyType: cfschema.PropertyTypeArray,
+			ExpectedItemsType:    cfschema.PropertyTypeString,
+		},
+		{
+			TestDescription:         "array items alias chain",
+			ResourceSchemaPath:      "initech.reference.chain.v1.json",
+			PropertyPath:            []string{"Processors", "Columns"},
+			ExpectedPropertyType:    cfschema.PropertyTypeArray,
+			ExpectedItemsType:       cfschema.PropertyTypeString,
+			ExpectedItemDescription: "A column name.",
+		},
+		{
+			TestDescription:      "property alias chain",
+			ResourceSchemaPath:   "initech.reference.chain.v1.json",
+			PropertyPath:         []string{"Processors", "Pattern"},
+			ExpectedPropertyType: cfschema.PropertyTypeString,
+		},
+	}
+
+	for _, testCase := range testCases {
+		testCase := testCase
+
+		t.Run(testCase.TestDescription, func(t *testing.T) {
+			// Map iteration order is random, so expand repeatedly.
+			for range 50 {
+				resource := loadAndValidateResourceSchema(t, "provider.definition.schema.v1.json", testCase.ResourceSchemaPath)
+
+				if err := resource.Expand(); err != nil {
+					t.Fatalf("unexpected error: %s", err)
+				}
+
+				var property *cfschema.Property
+				properties := resource.Properties
+				for _, propertyName := range testCase.PropertyPath {
+					var ok bool
+					property, ok = properties[propertyName]
+
+					if !ok {
+						t.Fatalf("expected resource property (%s), got none", propertyName)
+					}
+
+					if property.Type == nil {
+						t.Fatalf("unexpected resource property (%s) type, got none", propertyName)
+					}
+
+					if property.Type.String() == cfschema.PropertyTypeArray {
+						properties = property.Items.Properties
+					} else {
+						properties = property.Properties
+					}
+				}
+
+				if property.Ref != nil {
+					t.Fatalf("unexpected unresolved reference: %s", *property.Ref)
+				}
+
+				if actual, expected := *property.Type, testCase.ExpectedPropertyType; actual != expected {
+					t.Fatalf("expected property type (%s), got: %s", expected, actual)
+				}
+
+				if testCase.ExpectedItemsType == "" {
+					continue
+				}
+
+				if property.Items.Ref != nil {
+					t.Fatalf("unexpected unresolved items reference: %s", *property.Items.Ref)
+				}
+
+				if property.Items.Type == nil {
+					t.Fatal("unexpected items type, got none")
+				}
+
+				if actual, expected := *property.Items.Type, testCase.ExpectedItemsType; actual != expected {
+					t.Fatalf("expected items type (%s), got: %s", expected, actual)
+				}
+
+				if expected := testCase.ExpectedItemDescription; expected != "" {
+					if actual := property.Items.Description; actual == nil || *actual != expected {
+						t.Fatalf("expected items description (%s), got: %v", expected, actual)
+					}
+				}
+			}
+		})
+	}
+}
+
+// A definition that references itself, directly or through another
+// definition, cannot be resolved and is left as a reference.
+func TestResourceExpand_ReferenceCycle(t *testing.T) {
+	resource := loadAndValidateResourceSchema(t, "provider.definition.schema.v1.json", "initech.reference.chain.v1.json")
+
+	if err := resource.Expand(); err != nil {
+		t.Fatalf("unexpected error: %s", err)
+	}
+
+	for _, definitionName := range []string{"Loop", "LoopA", "LoopB"} {
+		if resource.Definitions[definitionName].Ref == nil {
+			t.Errorf("expected definition (%s) to keep its reference", definitionName)
+		}
+	}
+}
