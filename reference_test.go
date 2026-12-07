@@ -59,8 +59,6 @@ func TestReferenceField(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			actual, err := testCase.Reference.Field()
 
@@ -119,8 +117,6 @@ func TestReferenceType(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			actual, err := testCase.Reference.Type()
 

@@ -86,8 +86,6 @@ func TestPropertyJsonPointerEqualsPath(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			if actual, expected := testCase.PropertyJsonPointer.EqualsPath(testCase.Path), testCase.Expected; actual != expected {
 				t.Fatalf("expected (%t), got: %t", expected, actual)
@@ -172,8 +170,6 @@ func TestPropertyJsonPointerEqualsStringPath(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			if actual, expected := testCase.PropertyJsonPointer.EqualsStringPath(testCase.Path), testCase.Expected; actual != expected {
 				t.Fatalf("expected (%t), got: %t", expected, actual)
@@ -206,8 +202,6 @@ func TestPropertyJsonPointerPath(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			if actual, expected := testCase.PropertyJsonPointer.Path(), testCase.Expected; !reflect.DeepEqual(actual, expected) {
 				t.Fatalf("expected (%#v), got: %#v", expected, actual)

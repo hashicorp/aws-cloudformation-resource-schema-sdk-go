@@ -222,8 +222,6 @@ func TestSanitize(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			got, err := cfschema.Sanitize(testCase.InputDocument)
 

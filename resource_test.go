@@ -39,8 +39,6 @@ func TestResourceIsRequired(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			if actual, expected := testCase.Resource.IsRequired(testCase.Name), testCase.Expected; actual != expected {
 				t.Fatalf("expected (%t), got: %t", expected, actual)
@@ -144,8 +142,6 @@ func TestResourceResolveProperty(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			resolved, err := testCase.Resource.ResolveProperty(testCase.Property)
 

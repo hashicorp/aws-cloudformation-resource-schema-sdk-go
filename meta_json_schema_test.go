@@ -32,8 +32,6 @@ func TestMetaJsonSchemaValidateResourceDocument(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			metaSchema, err := cfschema.NewMetaJsonSchemaPath(filepath.Join("testdata", testCase.MetaSchemaPath))
 
@@ -82,8 +80,6 @@ func TestMetaJsonSchemaValidateResourceJsonSchema(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			metaSchema, err := cfschema.NewMetaJsonSchemaPath(filepath.Join("testdata", testCase.MetaSchemaPath))
 
@@ -131,8 +127,6 @@ func TestMetaJsonSchemaValidateResourcePath(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			metaSchema, err := cfschema.NewMetaJsonSchemaPath(filepath.Join("testdata", testCase.MetaSchemaPath))
 
@@ -171,8 +165,6 @@ func TestNewMetaJsonSchemaDocument(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			path := filepath.Join("testdata", testCase.Path)
 			file, err := os.ReadFile(path)
@@ -229,8 +221,6 @@ func TestNewMetaJsonSchemaPath(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			metaSchema, err := cfschema.NewMetaJsonSchemaPath(filepath.Join("testdata", testCase.Path))
 
