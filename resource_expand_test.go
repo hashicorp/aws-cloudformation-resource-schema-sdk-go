@@ -351,6 +351,8 @@ func TestResourceExpand_SecondLevelNestedDefinition(t *testing.T) {
 
 // Definitions that are only a reference to another definition must be followed
 // to the end of the chain, whatever order Expand visits the Definitions map in.
+//
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestResourceExpand_ReferenceChain(t *testing.T) {
 	testCases := []struct {
 		TestDescription         string
@@ -391,8 +393,6 @@ func TestResourceExpand_ReferenceChain(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			// Map iteration order is random, so expand repeatedly.
 			for range 50 {
@@ -459,6 +459,8 @@ func TestResourceExpand_ReferenceChain(t *testing.T) {
 
 // A definition that references itself, directly or through another
 // definition, cannot be resolved and is left as a reference.
+//
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestResourceExpand_ReferenceCycle(t *testing.T) {
 	resource := loadAndValidateResourceSchema(t, "provider.definition.schema.v1.json", "initech.reference.chain.v1.json")
 
