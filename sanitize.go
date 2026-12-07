@@ -25,7 +25,7 @@ func Sanitize(document string) (string, error) {
 	if err := json.Indent(&formattedJSON, []byte(document), "", "  "); err != nil {
 		return "", err
 	}
-	document = string(formattedJSON.Bytes())
+	document = formattedJSON.String()
 	document = sanitizePatternProperties.ReplaceAllString(document, `$1""`)
 
 	var sb strings.Builder

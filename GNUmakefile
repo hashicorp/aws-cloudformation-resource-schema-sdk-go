@@ -1,4 +1,10 @@
-.PHONY: test
+.PHONY: lint fmt test
+
+lint:
+	golangci-lint run
+
+fmt:
+	gofmt -s -w -e .
 
 test:
-	go test -v -count=1 ./...
+	go test -v -cover -timeout=120s -parallel=4 ./...

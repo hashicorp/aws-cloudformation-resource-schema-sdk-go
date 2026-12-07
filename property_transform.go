@@ -33,7 +33,7 @@ func pathClean(m map[string]string) map[string]string {
 	vals := make(map[string]string)
 
 	for k, v := range m {
-		vals[strings.TrimPrefix(string(k), PropertiesJsonPointerPrefix+JsonPointerReferenceTokenSeparator)] = v
+		vals[strings.TrimPrefix(k, PropertiesJsonPointerPrefix+JsonPointerReferenceTokenSeparator)] = v
 	}
 
 	return vals

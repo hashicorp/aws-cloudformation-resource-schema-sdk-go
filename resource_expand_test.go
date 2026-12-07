@@ -9,6 +9,7 @@ import (
 	cfschema "github.com/hashicorp/aws-cloudformation-resource-schema-sdk-go"
 )
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestResourceExpand(t *testing.T) {
 	testCases := []struct {
 		TestDescription     string
@@ -31,8 +32,6 @@ func TestResourceExpand(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			resource := loadAndValidateResourceSchema(t, testCase.MetaSchemaPath, testCase.ResourceSchemaPath)
 
@@ -67,6 +66,7 @@ func TestResourceExpand(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestResourceExpand_NestedDefinition(t *testing.T) {
 	testCases := []struct {
 		TestDescription      string
@@ -100,8 +100,6 @@ func TestResourceExpand_NestedDefinition(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			resource := loadAndValidateResourceSchema(t, testCase.MetaSchemaPath, testCase.ResourceSchemaPath)
 
@@ -151,6 +149,7 @@ func TestResourceExpand_NestedDefinition(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestResourceExpand_PatternProperties(t *testing.T) {
 	testCases := []struct {
 		TestDescription      string
@@ -177,8 +176,6 @@ func TestResourceExpand_PatternProperties(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			resource := loadAndValidateResourceSchema(t, testCase.MetaSchemaPath, testCase.ResourceSchemaPath)
 
@@ -239,6 +236,7 @@ func TestResourceExpand_PatternProperties(t *testing.T) {
 	}
 }
 
+//nolint:paralleltest // newJsonSchemaPath changes the process working directory.
 func TestResourceExpand_SecondLevelNestedDefinition(t *testing.T) {
 	testCases := []struct {
 		TestDescription      string
@@ -307,8 +305,6 @@ func TestResourceExpand_SecondLevelNestedDefinition(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
 			resource := loadAndValidateResourceSchema(t, testCase.MetaSchemaPath, testCase.ResourceSchemaPath)
 

@@ -10,6 +10,8 @@ import (
 )
 
 func TestResourceIsRequired(t *testing.T) {
+	t.Parallel()
+
 	testCases := []struct {
 		TestDescription string
 		Resource        *cfschema.Resource
@@ -39,9 +41,9 @@ func TestResourceIsRequired(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
+			t.Parallel()
+
 			if actual, expected := testCase.Resource.IsRequired(testCase.Name), testCase.Expected; actual != expected {
 				t.Fatalf("expected (%t), got: %t", expected, actual)
 			}
@@ -50,6 +52,8 @@ func TestResourceIsRequired(t *testing.T) {
 }
 
 func TestResourceResolveProperty(t *testing.T) {
+	t.Parallel()
+
 	testCases := []struct {
 		TestDescription string
 		Resource        *cfschema.Resource
@@ -163,9 +167,9 @@ func TestResourceResolveProperty(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		testCase := testCase
-
 		t.Run(testCase.TestDescription, func(t *testing.T) {
+			t.Parallel()
+
 			resolved, err := testCase.Resource.ResolveProperty(testCase.Property)
 
 			if err != nil && !testCase.ExpectError {

@@ -10,6 +10,8 @@ import (
 )
 
 func TestPropertyTransformValue(t *testing.T) {
+	t.Parallel()
+
 	testCases := []struct {
 		Name              string
 		PropertyTransform cfschema.PropertyTransform
@@ -44,6 +46,8 @@ func TestPropertyTransformValue(t *testing.T) {
 
 	for _, testCase := range testCases {
 		t.Run(testCase.Name, func(t *testing.T) {
+			t.Parallel()
+
 			if actual, _ := testCase.PropertyTransform.Value(testCase.Path); actual != testCase.Expected {
 				t.Fatalf("expected (%s), got: %s", testCase.Expected, actual)
 			}
