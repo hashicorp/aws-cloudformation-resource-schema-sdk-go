@@ -110,6 +110,25 @@ func TestResourceResolveProperty(t *testing.T) {
 				Ref: testReference("/definitions/test"),
 			},
 			ExpectResolved: true,
+			ExpectRef:      false,
+			ExpectType:     true,
+		},
+		{
+			TestDescription: "definition ref cycle",
+			Resource: &cfschema.Resource{
+				Definitions: map[string]*cfschema.Property{
+					"test": {
+						Ref: testReference("/definitions/test2"),
+					},
+					"test2": {
+						Ref: testReference("/definitions/test"),
+					},
+				},
+			},
+			Property: &cfschema.Property{
+				Ref: testReference("/definitions/test"),
+			},
+			ExpectResolved: true,
 			ExpectRef:      true,
 			ExpectType:     false,
 		},
