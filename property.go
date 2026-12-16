@@ -5,6 +5,7 @@ package cfschema
 
 import (
 	"encoding/json"
+	"slices"
 )
 
 const (
@@ -89,11 +90,5 @@ func (p *Property) IsRequired(name string) bool {
 		return false
 	}
 
-	for _, req := range p.Required {
-		if req == name {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(p.Required, name)
 }
