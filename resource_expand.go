@@ -257,9 +257,7 @@ func (r *Resource) UnwrapOneOfProperties(property *Property) error {
 		unwrappedProperties := make(map[string]*Property)
 
 		for _, propertySubschema := range property.OneOf {
-			for propertyName, property := range propertySubschema.Properties {
-				unwrappedProperties[propertyName] = property
-			}
+			maps.Copy(unwrappedProperties, propertySubschema.Properties)
 		}
 
 		property.OneOf = nil

@@ -5,6 +5,7 @@ package cfschema
 
 import (
 	"fmt"
+	"slices"
 )
 
 type Resource struct {
@@ -54,13 +55,7 @@ func (r *Resource) IsRequired(name string) bool {
 		return false
 	}
 
-	for _, req := range r.Required {
-		if req == name {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(r.Required, name)
 }
 
 // ResolveReference resolves a Reference (JSON Pointer) into a Property.
