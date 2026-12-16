@@ -7,6 +7,7 @@ linters:
   default: none
   enable:
     - copyloopvar
+    - depguard
     - durationcheck
     - errcheck
     - forcetypeassert
@@ -35,6 +36,15 @@ linters:
       - builtin$
       - examples$
   settings:
+    depguard:
+      rules:
+        main:
+          list-mode: lax
+          files:
+            - $all
+          deny:
+            - pkg: golang.org/x/crypto/bcrypt
+              desc: bcrypt is not allowed; use pbkdf2 instead
     errcheck:
       exclude-functions:
         - os.Chdir
